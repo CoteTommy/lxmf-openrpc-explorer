@@ -1,0 +1,376 @@
+.app-shell {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  min-height: 100vh;
+}
+
+.topbar {
+  display: grid;
+  grid-template-columns: 240px minmax(280px, 1fr) minmax(320px, 420px) auto;
+  gap: 16px;
+  align-items: end;
+  padding: 18px 24px;
+  border-bottom: 1px solid var(--border);
+  background: rgba(15, 17, 21, 0.92);
+  backdrop-filter: blur(14px);
+}
+
+.brand {
+  display: grid;
+  gap: 2px;
+}
+
+.brand strong {
+  font-size: 18px;
+}
+
+.eyebrow,
+.field-label {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.search-field,
+.stacked-field {
+  display: grid;
+  gap: 8px;
+}
+
+.search-field input,
+.stacked-field input {
+  min-width: 0;
+}
+
+.connection-summary {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.connection-summary div {
+  display: grid;
+  gap: 6px;
+}
+
+.connection-summary code {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--text);
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 12px;
+}
+
+.app-layout {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  min-height: 0;
+  flex: 1;
+}
+
+.sidebar,
+.workspace {
+  min-height: 0;
+}
+
+.sidebar {
+  padding: 20px;
+  border-right: 1px solid var(--border);
+}
+
+.workspace {
+  display: grid;
+  grid-template-rows: auto minmax(340px, 1fr) minmax(220px, auto);
+  gap: 20px;
+  padding: 20px;
+  min-width: 0;
+}
+
+.workspace-header {
+  padding: 22px;
+}
+
+.workspace-header h1,
+.dialog-header h2 {
+  margin: 0;
+  font-size: 26px;
+}
+
+.method-summary {
+  margin: 8px 0 0;
+  color: var(--text-muted);
+  max-width: 90ch;
+}
+
+.workspace-grid,
+.support-grid {
+  display: grid;
+  gap: 20px;
+  min-height: 0;
+}
+
+.workspace-grid {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+
+.support-grid {
+  grid-template-columns: minmax(0, 1.2fr) minmax(320px, 0.8fr);
+}
+
+.panel {
+  background: linear-gradient(180deg, rgba(27, 32, 41, 0.92), rgba(22, 26, 33, 0.98));
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+  min-height: 0;
+}
+
+.panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 18px;
+  border-bottom: 1px solid var(--border);
+}
+
+.panel-actions,
+.button-row,
+.tab-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.panel-body {
+  padding: 16px 18px 18px;
+  min-height: 0;
+}
+
+.editor-panel .panel-body,
+.history-panel .panel-body,
+.schema-panel .panel-body {
+  height: 100%;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  min-height: 0;
+}
+
+.button,
+input {
+  background: var(--panel-2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+
+.button {
+  transition:
+    border-color 120ms ease,
+    background 120ms ease,
+    color 120ms ease;
+}
+
+.button:hover {
+  border-color: var(--border-strong);
+}
+
+.button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.button-primary {
+  background: var(--accent-strong);
+  border-color: var(--accent-strong);
+  color: #edf4ff;
+}
+
+.button-secondary {
+  background: var(--panel-3);
+}
+
+.button-ghost {
+  background: transparent;
+}
+
+.method-list,
+.history-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 10px;
+  overflow: auto;
+}
+
+.method-list button,
+.history-list button {
+  width: 100%;
+  text-align: left;
+  display: grid;
+  gap: 6px;
+  background: var(--panel-2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px;
+}
+
+.method-list button.selected,
+.method-list button:hover,
+.history-list button:hover {
+  border-color: var(--accent);
+}
+
+.method-list span,
+.status-copy,
+.history-meta,
+.empty-state p,
+.editor-meta {
+  color: var(--text-muted);
+}
+
+.editor-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+  font-size: 12px;
+}
+
+.code-editor {
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  min-height: 0;
+}
+
+.code-editor .cm-editor,
+.code-editor .cm-scroller {
+  min-height: 100%;
+}
+
+.response-badge {
+  border-radius: 999px;
+  padding: 4px 8px;
+  border: 1px solid currentColor;
+}
+
+.response-badge.ok {
+  color: var(--success);
+}
+
+.response-badge.error,
+.error-copy {
+  color: var(--danger);
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  display: inline-block;
+  margin-right: 8px;
+}
+
+.status-dot.ok {
+  background: var(--success);
+}
+
+.status-dot.error {
+  background: var(--danger);
+}
+
+.history-method {
+  font-weight: 600;
+}
+
+.schema-preview {
+  margin: 0;
+  min-height: 0;
+  overflow: auto;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: rgba(15, 17, 21, 0.72);
+}
+
+.tab-row button {
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 6px 10px;
+}
+
+.tab-row button.active {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.empty-state {
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  gap: 8px;
+  min-height: 180px;
+}
+
+.empty-state.compact {
+  min-height: 0;
+}
+
+.empty-state h1,
+.empty-state p {
+  margin: 0;
+}
+
+.dialog-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(4, 6, 10, 0.65);
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+
+.dialog {
+  width: min(560px, 100%);
+  background: var(--panel);
+  border: 1px solid var(--border-strong);
+  border-radius: 18px;
+  padding: 20px;
+  display: grid;
+  gap: 18px;
+  box-shadow: var(--shadow);
+}
+
+.dialog-header,
+.dialog-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+@media (max-width: 1280px) {
+  .topbar {
+    grid-template-columns: 1fr;
+    align-items: stretch;
+  }
+
+  .app-layout,
+  .workspace-grid,
+  .support-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .workspace {
+    grid-template-rows: auto auto auto;
+  }
+}
