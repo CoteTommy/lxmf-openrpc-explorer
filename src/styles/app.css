@@ -251,6 +251,15 @@ input {
   min-height: 0;
 }
 
+.editor-loading {
+  display: grid;
+  place-items: center;
+  min-height: 320px;
+  border: 1px dashed var(--border);
+  border-radius: 12px;
+  color: var(--text-muted);
+}
+
 .code-editor .cm-editor,
 .code-editor .cm-scroller {
   min-height: 100%;

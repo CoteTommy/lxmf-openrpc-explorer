@@ -1,6 +1,10 @@
-import CodeMirror from "@uiw/react-codemirror";
-import { json } from "@codemirror/lang-json";
+import { Suspense, lazy } from "react";
 import { Panel } from "../../components/Panel";
+
+const JsonCodeEditor = lazy(async () => {
+  const module = await import("../../components/JsonCodeEditor");
+  return { default: module.JsonCodeEditor };
+});
 
 type RequestEditorProps = {
   disabled: boolean;
@@ -43,26 +47,14 @@ export function RequestEditor({
         <span>{methodName ? `Editing ${methodName}` : "Select a method to build a request"}</span>
         <span>Shortcut: Ctrl/Cmd + Enter</span>
       </div>
-      <CodeMirror
-        basicSetup={{
-          foldGutter: false,
-          highlightActiveLine: false
-        }}
-        className="code-editor"
-        editable={!disabled}
-        extensions={[json()]}
-        height="100%"
-        value={requestText}
-        onChange={onChange}
-        onKeyDown={(event) => {
-          if ((event.metaKey || event.ctrlKey) && event.key === "Enter") {
-            event.preventDefault();
-            if (!disabled) {
-              onRunRequest();
-            }
-          }
-        }}
-      />
+      <Suspense fallback={<div className="editor-loading">Loading editor…</div>}>
+        <JsonCodeEditor
+          editable={!disabled}
+          value={requestText}
+          onChange={onChange}
+          onRunRequest={!disabled ? onRunRequest : undefined}
+        />
+      </Suspense>
     </Panel>
   );
 }

@@ -1,6 +1,10 @@
-import CodeMirror from "@uiw/react-codemirror";
-import { json } from "@codemirror/lang-json";
+import { Suspense, lazy } from "react";
 import { Panel } from "../../components/Panel";
+
+const JsonCodeEditor = lazy(async () => {
+  const module = await import("../../components/JsonCodeEditor");
+  return { default: module.JsonCodeEditor };
+});
 
 type ResponseViewerProps = {
   isRunning: boolean;
@@ -33,17 +37,9 @@ export function ResponseViewer({
           </span>
         )}
       </div>
-      <CodeMirror
-        basicSetup={{
-          foldGutter: false,
-          highlightActiveLine: false
-        }}
-        className="code-editor"
-        editable={false}
-        extensions={[json()]}
-        height="100%"
-        value={responseText || "{\n  \"status\": \"idle\"\n}"}
-      />
+      <Suspense fallback={<div className="editor-loading">Loading response viewer…</div>}>
+        <JsonCodeEditor editable={false} value={responseText || "{\n  \"status\": \"idle\"\n}"} />
+      </Suspense>
     </Panel>
   );
 }
